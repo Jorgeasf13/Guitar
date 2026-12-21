@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da escala aos intervalos</title>
+<meta name="claude:search" content="Plano de estudos de guitarra interativo, da escala maior (diatônica) aos intervalos musicais, em oito módulos com tarefas para marcar e progresso guardado no navegador. Inclui um braço de guitarra interativo para ver escalas, pentatônicas, tríades do campo harmônico e intervalos, um treino de perguntas sobre notas, graus, intervalos e acordes, e treino de ouvido com som de guitarra. Visual de madeira escura com notas coloridas, pensado para celular, como uma app de estudo de teoria musical.">
+<meta name="theme-color" content="#24160f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100d);--ink:light-dark(#1e1612,#f2e9e1);--mut:light-dark(#6b5d54,#b3a59a);--line:light-dark(#ebe1d8,#352820);--card:light-dark(#f8f3ee,#201813);--wood:#33201a;--wood2:#24160f;--bone:#efe4d0;--nk:#b9bcc2;--acc:#e14d2a;--blue:#2f6fdc;--gold:#e0a21b;--f1:"Barlow Condensed",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--f1);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,7vw,44px)}h3{font-size:22px;margin:22px 0 10px}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PLANO ============ -->
+<style>
+.hero{background:var(--wood2);color:var(--bone);padding:28px 0 26px}
+.hero h1{font-size:clamp(38px,10vw,54px);color:#fff7ea}
+.hero p{margin:8px 0 0;color:#d9c9b2}
+.neck{position:relative;margin:22px 0 10px;height:132px;border-radius:8px;background:linear-gradient(180deg,#3d271d,#2c1b13);display:grid;grid-template-columns:14px repeat(8,minmax(0,1fr));box-shadow:0 10px 0 -4px #120b07}
+.neck::before{content:"";position:absolute;inset:14px 0;background:repeating-linear-gradient(180deg,#c9b48a 0 1.5px,transparent 1.5px 20.4px);opacity:.55;pointer-events:none}
+.nut{background:var(--bone);border-radius:8px 0 0 8px}
+.fr{position:relative;border-right:3px solid var(--nk);display:grid;place-items:center;background:none;border-top:0;border-bottom:0;border-left:0;padding:0;color:inherit}
+.fr .dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 19px var(--f1);color:#2a1a12;background:conic-gradient(var(--acc) calc(var(--p,0)*1%),var(--bone) 0);box-shadow:0 0 0 3px #2c1b13}
+.fr .dot span{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--bone)}
+.fr.done .dot span{background:var(--acc);color:#fff}
+.fr.cur .dot{box-shadow:0 0 0 3px #2c1b13,0 0 0 6px #fff7ea}
+.fr i{position:absolute;bottom:6px;width:8px;height:8px;border-radius:50%;background:var(--bone);opacity:.7}
+.nowline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.nowline b{font:700 30px var(--f1);color:#fff7ea}
+.next{margin:20px 0 4px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;gap:10px}
+.next p{margin:0;font-size:18px;font-weight:600}
+.rot{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rot li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.rot .bar{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.rot .bar i{display:block;height:100%;background:var(--acc)}
+.rules{margin:10px 0 0;padding-left:20px}.rules li{margin:4px 0}
+</style>
+<section id="plano" class="view on">
+  <header class="hero">
+    <div class="wrap">
+      <p>Plano de estudos de guitarra · teoria</p>
+      <h1>Da escala diatônica aos intervalos</h1>
+      <p>8 módulos em cerca de 10 semanas. Marque cada tarefa quando ela sair limpa — o progresso fica salvo neste celular.</p>
+      <div class="neck" id="neck" aria-label="Progresso por módulo">
+        <div class="nut"></div>
+        <button class="fr" data-m="1" aria-label="Módulo 1"><span class="dot"><span>1</span></span></button>
+        <button class="fr" data-m="2" aria-label="Módulo 2"><span class="dot"><span>2</span></span></button>
+        <button class="fr" data-m="3" aria-label="Módulo 3"><span class="dot"><span>3</span></span><i></i></button>
+        <button class="fr" data-m="4" aria-label="Módulo 4"><span class="dot"><span>4</span></span></button>
+        <button class="fr" data-m="5" aria-label="Módulo 5"><span class="dot"><span>5</span></span><i></i></button>
+        <button class="fr" data-m="6" aria-label="Módulo 6"><span class="dot"><span>6</span></span></button>
+        <button class="fr" data-m="7" aria-label="Módulo 7"><span class="dot"><span>7</span></span><i></i></button>
+        <button class="fr" data-m="8" aria-label="Módulo 8"><span class="dot"><span>8</span></span></button>
+      </div>
+      <div class="nowline"><b id="pAll">0% concluído</b><span id="pNow">Agora: Módulo 1</span></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="muted small">Próximo passo</span>
+      <p id="nextT">Dizer as 12 notas subindo com ♯ e descendo com ♭</p>
+      <div><button class="btn pri" id="nextGo">Ir para a tarefa</button></div>
+    </div>
+
+    <h3>Treino de cada dia</h3>
+    <ul class="rot">
+      <li><span><b>Técnica</b> — sua rotina de sempre (1234 e variações, alongamento)</span><span class="muted">10 min</span><span class="bar"><i style="width:66%"></i></span></li>
+      <li><span><b>Teoria do módulo</b> — papel e caneta + aba Treino</span><span class="muted">10 min</span><span class="bar"><i style="width:66%"></i></span></li>
+      <li><span><b>Braço</b> — metrônomo lento, falando os graus em voz alta</span><span class="muted">15 min</span><span class="bar"><i style="width:100%"></i></span></li>
+      <li><span><b>Ouvido</b> — aba Ouvido</span><span class="muted">5 min</span><span class="bar"><i style="width:33%"></i></span></li>
+      <li><span><b>Músicas e solos</b> — o resto do tempo, usando o que o módulo da semana ensinou</span><span class="muted">livre</span></li>
+    </ul>
+    <ul class="rules">
+      <li><b>Devagar e certo.</b> Velocidade nunca é meta neste plano.</li>
+      <li><b>Só passe de módulo</b> quando cumprir o “Para avançar”.</li>
+      <li><b>Domingo é revisão:</b> refaça o Treino dos módulos anteriores.</li>
+      <li><b>Palhetada fica de fora daqui</b> — vem num vídeo à parte.</li>
+    </ul>
+  </div>
+
+<style>
+.mods{margin-top:26px;display:grid;gap:12px}
+.mod{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.mod>summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 14px;cursor:pointer;min-height:64px}
+.mod>summary::-webkit-details-marker{display:none}
+.mod .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 22px var(--f1);background:var(--wood);color:var(--bone)}
+.mod.ok .num{background:var(--acc);color:#fff}
+.mod summary b{display:block;font:700 22px/1.1 var(--f1)}
+.mod summary small{color:var(--mut);font-size:14px}
+.mod .cnt{font-weight:700;font-size:15px;color:var(--mut)}
+.mod[open]>summary{border-bottom:1px solid var(--line);background:var(--card)}
+.mod .body{padding:4px 16px 18px}
+.why{margin:14px 0 0;font-size:17px}
+.pts{padding-left:20px;margin:0}.pts li{margin:6px 0}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 4px;background:var(--bg)}
+.tasks li.flash{outline:3px solid var(--acc)}
+.ck{display:flex;gap:10px;align-items:flex-start;flex:1;padding:6px 4px;cursor:pointer;min-height:44px}
+.ck input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center;background:var(--bg)}
+.ck input:checked{background:var(--acc);border-color:var(--acc)}
+.ck input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.go{flex:none;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.crit{margin-top:12px;border-radius:12px;background:var(--wood);color:var(--bone);padding:6px 8px 6px 4px}
+.crit .ck input{border-color:var(--bone);background:transparent}
+.crit .ck input:checked+span{color:#cdbda6}
+.nt{display:block;margin:14px 0 6px;font-weight:600;font-size:15px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px;resize:vertical}
+.vis{margin:12px 0;display:grid;gap:6px}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(52px,1fr));gap:4px;min-width:640px}
+.strip span{border-radius:8px;padding:8px 2px;text-align:center;font-weight:600;font-size:14px;line-height:1.2}
+.strip .n{background:var(--bone);color:#2a1a12}.strip .a{background:var(--wood);color:var(--bone)}
+.strip small{display:block;font-weight:500;opacity:.8;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;min-width:420px}
+.steps span{height:44px;border-radius:6px;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.steps .on{background:var(--acc);color:#fff}
+.steps.lb span{height:auto;background:none;color:var(--mut);font-weight:600}
+.cyc{display:grid;grid-template-columns:repeat(8,minmax(46px,1fr));gap:4px;min-width:420px}
+.cyc span{border-radius:8px;background:var(--card);border:1px solid var(--line);text-align:center;padding:6px 2px;font-weight:700;font-size:14px;line-height:1.2}
+.cyc small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.how{display:grid;gap:8px;margin:12px 0}
+.how div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--card)}
+.how b.k{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 18px var(--f1)}
+.camp{display:grid;grid-template-columns:repeat(7,minmax(54px,1fr));gap:4px;min-width:400px}
+.camp span{border-radius:8px;padding:8px 2px;text-align:center;font-weight:700;line-height:1.2}
+.camp .M{background:var(--acc);color:#fff}.camp .m{background:var(--blue);color:#fff}.camp .d{background:var(--wood);color:var(--bone)}
+.camp small{display:block;font-weight:500;font-size:13px;opacity:.9}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:14px;color:var(--mut);font-weight:600}
+.shp{display:grid;gap:6px}
+.shp div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--card)}
+.shp b{font-family:var(--f1);font-size:19px}
+</style>
+  <div class="wrap">
+    <h2 style="margin-top:30px">Os 8 módulos</h2>
+    <p class="muted small">Toque num módulo para abrir. Os botões ao lado das tarefas abrem a ferramenta certa já configurada.</p>
+    <div class="mods">
+
+<!-- M1 -->
+<details class="mod" id="m1">
+  <summary><span class="num">1</span><span><b>As 12 notas e o mapa do braço</b><small>Semana 1</small></span><span class="cnt">0/7</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> escala, grau e intervalo são só formas de contar notas. Se o “alfabeto” não estiver automático, todo o resto fica lento.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>São 7 notas naturais: <b>Dó Ré Mi Fá Sol Lá Si</b> = <b>C D E F G A B</b> na cifra.</li>
+      <li>Entre as naturais há um <b>tom</b> (2 casas), menos em <b>Mi–Fá</b> e <b>Si–Dó</b>, que são <b>semitom</b> (1 casa). Ali não existe nota no meio.</li>
+      <li><b>♯ (sustenido)</b> sobe 1 casa, <b>♭ (bemol)</b> desce 1 casa. Dó♯ e Ré♭ são o mesmo som com nomes diferentes (enarmonia). Qual nome usar depende da escala — isso é o Módulo 2.</li>
+      <li>Na guitarra, <b>1 casa = 1 semitom</b>. A casa 12 é a oitava da corda solta.</li>
+      <li>Afinação padrão, da 6ª (mais grossa) à 1ª: <b>Mi Lá Ré Sol Si Mi</b>.</li>
+      <li><b>Forma de oitava:</b> a partir das cordas 6 ou 5, desça 2 cordas (para as mais finas) e ande 2 casas. Ex.: Sol na corda 6 casa 3 → Sol na corda 4 casa 5.</li>
+    </ul>
+    <div class="vis">
+      <span class="muted small">As 12 notas em sequência (cada quadrado = 1 casa) — arraste para o lado</span>
+      <div class="scroll"><div class="strip">
+        <span class="n">Dó<small>C</small></span><span class="a">Dó♯ Ré♭<small>C♯ D♭</small></span><span class="n">Ré<small>D</small></span><span class="a">Ré♯ Mi♭<small>D♯ E♭</small></span><span class="n">Mi<small>E</small></span><span class="n">Fá<small>F</small></span><span class="a">Fá♯ Sol♭<small>F♯ G♭</small></span><span class="n">Sol<small>G</small></span><span class="a">Sol♯ Lá♭<small>G♯ A♭</small></span><span class="n">Lá<small>A</small></span><span class="a">Lá♯ Si♭<small>A♯ B♭</small></span><span class="n">Si<small>B</small></span>
+      </div></div>
+    </div>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t1-1"><span>Falar as 12 notas subindo com ♯ e descendo com ♭, em voz alta, 3 vezes sem errar.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t1-2"><span>Corda 6 (Mi grave): tocar da casa 0 à 12 falando o nome de cada nota.</span></label><button class="go" data-go="braco" data-k="0" data-s="crom" data-l="nota" data-w="0">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t1-3"><span>Corda 5 (Lá): tocar da casa 0 à 12 falando o nome de cada nota.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t1-4"><span>Achar as 7 notas naturais nas cordas 6 e 5 fora de ordem (ex.: “Sol!” → corda 6 casa 3 e corda 5 casa 10).</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t1-5"><span>Para cada nota da corda 6, achar a oitava com a forma de oitava.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t1-6"><span>Treino “Notas no braço” (cordas 6 e 5): 20 certas seguidas.</span></label><button class="go" data-go="treino" data-m="notas" data-str="65">Treinar</button></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c1"><span><b>Para avançar:</b> encontrar qualquer nota nas cordas 6 e 5 em menos de 3 segundos.</span></label></div>
+    <label class="nt" for="n1">Anotações e dúvidas</label>
+    <textarea id="n1" rows="2" placeholder="Ex.: ainda travo na corda 5 depois da casa 7"></textarea>
+  </div>
+</details>
+
+<!-- M2 -->
+<details class="mod" id="m2">
+  <summary><span class="num">2</span><span><b>A escala maior (diatônica): a fórmula</b><small>Semana 2</small></span><span class="cnt">0/7</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> a escala maior é a régua da teoria. Graus, acordes e intervalos são todos medidos a partir dela.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li><b>Diatônica</b> = escala de 7 notas com 5 tons e 2 semitons. A escala maior é a diatônica “mãe”, sempre com a fórmula <b>T T S T T T S</b> (os modos ficam para depois).</li>
+      <li><b>Regra de ouro: cada letra aparece uma vez só, em ordem.</b> Nunca Fá e Fá♯ juntos, nunca pular uma letra.</li>
+      <li>Dó: Dó Ré Mi Fá Sol Lá Si · Sol: Sol Lá Si Dó Ré Mi <b>Fá♯</b> · Fá: Fá Sol Lá <b>Si♭</b> Dó Ré Mi.</li>
+      <li>Dó♯: Dó♯ Ré♯ <b>Mi♯</b> Fá♯ Sol♯ Lá♯ <b>Si♯</b>. Mi♯ soa como Fá, mas tem que ser “Mi” porque a letra Mi não pode faltar.</li>
+      <li><b>Ordem dos sustenidos:</b> Fá Dó Sol Ré Lá Mi Si (F C G D A E B). <b>Ordem dos bemóis:</b> ao contrário — Si Mi Lá Ré Sol Dó Fá.</li>
+      <li>Truque ♯: o último sustenido da armadura é a 7ª da escala, logo a tônica fica 1 casa acima (Fá♯ Dó♯ → Ré maior). Truque ♭: o penúltimo bemol é a tônica (Si♭ Mi♭ → Si♭ maior). Fá maior (1 bemol) é decorado.</li>
+    </ul>
+    <div class="vis">
+      <span class="muted small">Dó maior sobre as 12 casas: onde há semitom (S) as notas ficam coladas</span>
+      <div class="scroll">
+        <div class="steps"><span class="on">Dó</span><span></span><span class="on">Ré</span><span></span><span class="on">Mi</span><span class="on">Fá</span><span></span><span class="on">Sol</span><span></span><span class="on">Lá</span><span></span><span class="on">Si</span><span class="on">Dó</span></div>
+        <div class="steps lb"><span>1</span><span></span><span>2</span><span></span><span>3</span><span>4</span><span></span><span>5</span><span></span><span>6</span><span></span><span>7</span><span>8</span></div>
+        <span class="muted small">Casa vazia no meio = tom (T). Notas coladas = semitom (S): 3–4 e 7–8.</span>
+      </div>
+      <span class="muted small" style="margin-top:8px">Ciclo de quintas: quantos acidentes tem cada tom maior</span>
+      <div class="scroll">
+        <div class="cyc"><span>Dó<small>0</small></span><span>Sol<small>1♯</small></span><span>Ré<small>2♯</small></span><span>Lá<small>3♯</small></span><span>Mi<small>4♯</small></span><span>Si<small>5♯</small></span><span>Fá♯<small>6♯</small></span><span>Dó♯<small>7♯</small></span></div>
+        <div class="cyc" style="margin-top:4px"><span>Dó<small>0</small></span><span>Fá<small>1♭</small></span><span>Si♭<small>2♭</small></span><span>Mi♭<small>3♭</small></span><span>Lá♭<small>4♭</small></span><span>Ré♭<small>5♭</small></span><span>Sol♭<small>6♭</small></span><span>Dó♭<small>7♭</small></span></div>
+      </div>
+    </div>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t2-1"><span>Escrever a fórmula T T S T T T S e marcar onde caem os semitons (entre 3–4 e 7–8).</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t2-2"><span>Escrever no papel as escalas de Dó, Sol, Ré, Lá e Mi (um sustenido a mais em cada).</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t2-3"><span>Escrever Fá, Si♭, Mi♭, Lá♭ e Ré♭.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t2-4"><span>Escrever Si, Fá♯, Dó♯ e Sol♭ — e conferir no Braço.</span></label><button class="go" data-go="braco" data-k="7" data-s="maior" data-l="nota" data-w="0">Conferir</button></li>
+      <li><label class="ck"><input type="checkbox" id="t2-5"><span>Falar de cor a ordem dos ♯ e dos ♭, ida e volta.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t2-6"><span>Dizer quantos ♯ ou ♭ tem cada tom do ciclo, sem olhar.</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c2"><span><b>Para avançar:</b> escrever qualquer escala maior em menos de 20 segundos, sem consultar.</span></label></div>
+    <label class="nt" for="n2">Anotações e dúvidas</label>
+    <textarea id="n2" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M3 -->
+<details class="mod" id="m3">
+  <summary><span class="num">3</span><span><b>Graus de cor — “a terça de Dó♯”</b><small>Semana 3</small></span><span class="cnt">0/8</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> hoje você demora para dizer a terça de Dó♯. Quando os graus saem na hora, CAGED, acordes e intervalos ficam fáceis.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>Graus: <b>1</b> tônica · <b>2</b> supertônica · <b>3</b> mediante · <b>4</b> subdominante · <b>5</b> dominante · <b>6</b> superdominante · <b>7</b> sensível.</li>
+      <li>A <b>letra</b> de cada grau não muda com o acidente da tônica: a 3ª de Dó, Dó♯ ou Dó♭ é sempre um “Mi” (Mi, Mi♯ ou Mi♭). Só muda o acidente.</li>
+    </ul>
+    <div class="how">
+      <div><b class="k">1</b><span><b>Conte as letras.</b> Terça de Dó♯ → Dó, Ré, <b>Mi</b>. A letra é Mi.</span></div>
+      <div><b class="k">2</b><span><b>Aplique a armadura.</b> Dó♯ maior tem 7 sustenidos, todas as notas levam ♯ → <b>Mi♯</b>.</span></div>
+      <div><b class="k">✓</b><span>Resposta: <b>Mi♯</b>. Soa como Fá, mas escreve-se Mi♯.</span></div>
+    </div>
+    <h3>Pratique — um grau por dia</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t3-1"><span>Dia 1 — terças de todos os tons.</span></label><button class="go" data-go="treino" data-m="graus" data-d="3">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-2"><span>Dia 2 — quintas.</span></label><button class="go" data-go="treino" data-m="graus" data-d="5">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-3"><span>Dia 3 — quartas.</span></label><button class="go" data-go="treino" data-m="graus" data-d="4">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-4"><span>Dia 4 — sextas.</span></label><button class="go" data-go="treino" data-m="graus" data-d="6">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-5"><span>Dia 5 — segundas e sétimas.</span></label><button class="go" data-go="treino" data-m="graus" data-d="2,7">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-6"><span>Dia 6 — tudo misturado: 20 certas seguidas.</span></label><button class="go" data-go="treino" data-m="graus" data-d="2,3,4,5,6,7">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t3-7"><span>Dia 7 — falar em voz alta 1-3-5 de cada tom do ciclo (Sol: Sol Si Ré · Ré: Ré Fá♯ Lá …).</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c3"><span><b>Para avançar:</b> responder “qual é a 3ª de Dó♯?” (Mi♯) em menos de 3 segundos — e o mesmo para 4ª, 5ª e 6ª de qualquer tom.</span></label></div>
+    <label class="nt" for="n3">Anotações e dúvidas</label>
+    <textarea id="n3" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M4 -->
+<details class="mod" id="m4">
+  <summary><span class="num">4</span><span><b>Escala maior no braço + CAGED</b><small>Semanas 4 e 5</small></span><span class="cnt">0/8</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> juntar a teoria com o CAGED que você já começou: em volta de cada forma de acorde existe uma forma de escala.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>Numa corda só, T T S T T T S vira <b>2 2 1 2 2 2 1 casas</b>. Tocar na horizontal mostra a fórmula na prática.</li>
+      <li>Um dedo por casa: a mão fica numa “região” de 4 a 5 casas.</li>
+      <li>CAGED: o acorde de Dó pode ser montado com as formas de <b>Dó, Lá, Sol, Mi e Ré</b>, nessa ordem subindo o braço, e volta à forma de Dó na casa 12. Onde uma forma termina, começa a próxima.</li>
+      <li>Cada forma de acorde = os graus <b>1, 3 e 5</b>. A forma de escala é esse acorde + as notas que faltam (2, 4, 6, 7) à volta dele.</li>
+      <li>Comece pelas duas mais usadas: <b>forma de Mi</b> (tônica na corda 6) e <b>forma de Lá</b> (tônica na corda 5).</li>
+      <li>Metrônomo a 60 bpm, uma nota por clique, falando o grau. Só sobe a velocidade quando 5 repetições saírem limpas.</li>
+    </ul>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t4-1"><span>Sol maior só na corda 6 (casa 3 à 15), falando os graus. Depois Dó só na corda 5.</span></label><button class="go" data-go="braco" data-k="1" data-s="maior" data-l="grau" data-w="0">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t4-2"><span>Forma de Mi em Sol (tônica na corda 6, casa 3): subir e descer 5 vezes limpo.</span></label><button class="go" data-go="braco" data-k="1" data-s="maior" data-l="grau" data-w="2">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t4-3"><span>Forma de Lá em Dó (tônica na corda 5, casa 3): 5 vezes limpo.</span></label><button class="go" data-go="braco" data-k="0" data-s="maior" data-l="grau" data-w="2">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t4-4"><span>Mover essas formas para outros tons: Lá (corda 6, casa 5), Si♭ (corda 6, casa 6), Ré (corda 5, casa 5).</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t4-5"><span>As 5 formas CAGED de Dó, ligadas, da casa 0 à 12. Veja primeiro só o acorde (1-3-5) e depois a escala, e compare.</span></label><button class="go" data-go="braco" data-k="0" data-s="acorde" data-cd="0" data-l="grau" data-w="0">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t4-6"><span>Repetir as 5 formas em Sol e em Mi.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t4-7"><span>A escala em terças numa forma: 1-3, 2-4, 3-5, 4-6… (prepara o campo harmônico e os intervalos).</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c4"><span><b>Para avançar:</b> tocar Dó maior nas 5 formas ligadas, sem parar, a 60 bpm, dizendo onde estão as tônicas.</span></label></div>
+    <label class="nt" for="n4">Anotações e dúvidas</label>
+    <textarea id="n4" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M5 -->
+<details class="mod" id="m5">
+  <summary><span class="num">5</span><span><b>A pentatônica dentro da escala maior</b><small>Semana 6</small></span><span class="cnt">0/6</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> a pentatônica deixa de ser “um desenho” e passa a ser parte da escala maior que você já sabe.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li><b>Pentatônica maior</b> = escala maior sem a 4ª e a 7ª: <b>1 2 3 5 6</b>. Em Dó: Dó Ré Mi Sol Lá.</li>
+      <li><b>Relativa menor</b> = começa no 6º grau da maior. Dó maior ↔ Lá menor: mesmas notas, outra tônica.</li>
+      <li><b>Pentatônica menor</b> = 1 ♭3 4 5 ♭7. Ela tem exatamente as notas da pentatônica maior relativa: Lá menor (Lá Dó Ré Mi Sol) = Dó maior (Dó Ré Mi Sol Lá).</li>
+      <li>No braço, as 5 formas da pentatônica cabem dentro das 5 formas da escala maior. As 2 notas que “sobram” (a 4ª e a 7ª, Fá e Si em Dó) são justamente os semitons.</li>
+      <li>Nos solos que você tira: se só aparecem 5 notas, é pentatônica; se aparecem notas “a mais”, é a escala completa.</li>
+    </ul>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t5-1"><span>Escrever a pentatônica maior de Dó, Sol, Ré, Lá e Mi.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t5-2"><span>Dizer a relativa menor dos 12 tons (o 6º grau).</span></label><button class="go" data-go="treino" data-m="graus" data-d="6">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t5-3"><span>Pentatônica de Lá menor na casa 5 e depois Dó maior completa na mesma região: achar as 2 notas a mais (Fá e Si).</span></label><button class="go" data-go="braco" data-k="0" data-s="pentam" data-l="nota" data-w="4">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t5-4"><span>As 5 formas da pentatônica de Lá menor ligadas pelo braço, mostrando onde estão os Lá (tônica menor) e os Dó (tônica relativa).</span></label><button class="go" data-go="braco" data-k="0" data-s="pentam" data-l="grau" data-w="0">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t5-5"><span>Em 2 músicas que você está tirando: descobrir o tom e ver se o solo é pentatônico ou da escala completa.</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c5"><span><b>Para avançar:</b> dizer a relativa menor de qualquer tom em menos de 3 segundos e mostrar onde a pentatônica cabe em cada forma CAGED.</span></label></div>
+    <label class="nt" for="n5">Anotações e dúvidas</label>
+    <textarea id="n5" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M6 -->
+<details class="mod" id="m6">
+  <summary><span class="num">6</span><span><b>Campo harmônico maior</b><small>Semana 7</small></span><span class="cnt">0/7</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> é a escala diatônica transformada em acordes — e o primeiro uso real de intervalos (terças empilhadas).</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>Pegue cada grau e empilhe terças dentro da escala, pulando uma nota: 1-3-5, 2-4-6, 3-5-7…</li>
+      <li>O resultado é igual em qualquer tom maior:</li>
+    </ul>
+    <div class="vis scroll">
+      <div class="camp"><span class="M">I<small>maior</small></span><span class="m">ii<small>menor</small></span><span class="m">iii<small>menor</small></span><span class="M">IV<small>maior</small></span><span class="M">V<small>maior</small></span><span class="m">vi<small>menor</small></span><span class="d">vii°<small>dim.</small></span></div>
+    </div>
+    <ul class="pts">
+      <li>Dó: C Dm Em F G Am B° · Sol: G Am Bm C D Em F♯° · Ré: D Em F♯m G A Bm C♯°.</li>
+      <li>Progressões comuns: <b>I–V–vi–IV</b> (C G Am F), I–vi–IV–V, ii–V–I.</li>
+      <li>Se uma música usa C, F, G e Am, ela quase certamente está em Dó maior (ou na relativa, Lá menor).</li>
+    </ul>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t6-1"><span>Escrever o campo harmônico de Dó, Sol, Ré, Lá, Mi e Fá — e conferir.</span></label><button class="go" data-go="braco" data-k="0" data-s="maior" data-l="grau" data-w="0">Conferir</button></li>
+      <li><label class="ck"><input type="checkbox" id="t6-2"><span>Tocar o campo de Dó e o de Sol (abertos ou pestana), falando o grau de cada acorde.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t6-3"><span>Tocar I–V–vi–IV em 4 tons diferentes.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t6-4"><span>Arpejar (nota a nota) as 7 tríades de Dó dentro de uma forma da escala.</span></label><button class="go" data-go="braco" data-k="0" data-s="acorde" data-cd="1" data-l="grau" data-w="7">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t6-5"><span>Treino “Campo harmônico”: 20 certas seguidas.</span></label><button class="go" data-go="treino" data-m="campo">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t6-6"><span>Descobrir pelo campo harmônico o tom de 2 músicas que você está tirando.</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c6"><span><b>Para avançar:</b> dizer os 7 acordes de qualquer tom maior em menos de 15 segundos.</span></label></div>
+    <label class="nt" for="n6">Anotações e dúvidas</label>
+    <textarea id="n6" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M7 -->
+<details class="mod" id="m7">
+  <summary><span class="num">7</span><span><b>Intervalos: nome e qualidade</b><small>Semana 8</small></span><span class="cnt">0/6</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> intervalo é a distância entre duas notas. Com ele você entende por que um acorde é maior ou menor e consegue “ler” qualquer solo.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>Todo intervalo tem <b>número</b> e <b>qualidade</b>. Número = conte as letras (Dó→Mi: Dó Ré Mi = 3ª). Qualidade = conte as casas (semitons).</li>
+    </ul>
+    <div class="vis scroll">
+      <table class="t">
+        <thead><tr><th>Casas</th><th>Intervalo</th><th>Sigla</th><th>De Dó até</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2ª menor</td><td>2m</td><td>Ré♭</td></tr>
+          <tr><td>2</td><td>2ª maior</td><td>2M</td><td>Ré</td></tr>
+          <tr><td>3</td><td>3ª menor</td><td>3m</td><td>Mi♭</td></tr>
+          <tr><td>4</td><td>3ª maior</td><td>3M</td><td>Mi</td></tr>
+          <tr><td>5</td><td>4ª justa</td><td>4J</td><td>Fá</td></tr>
+          <tr><td>6</td><td>Trítono (4ª aum. ou 5ª dim.)</td><td>4A / 5d</td><td>Fá♯ / Sol♭</td></tr>
+          <tr><td>7</td><td>5ª justa</td><td>5J</td><td>Sol</td></tr>
+          <tr><td>8</td><td>6ª menor</td><td>6m</td><td>Lá♭</td></tr>
+          <tr><td>9</td><td>6ª maior</td><td>6M</td><td>Lá</td></tr>
+          <tr><td>10</td><td>7ª menor</td><td>7m</td><td>Si♭</td></tr>
+          <tr><td>11</td><td>7ª maior</td><td>7M</td><td>Si</td></tr>
+          <tr><td>12</td><td>Oitava</td><td>8J</td><td>Dó</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="pts">
+      <li><b>Atalho da escala maior:</b> a partir da tônica, as notas da escala maior dão sempre intervalos <b>maiores</b> (2M 3M 6M 7M) ou <b>justos</b> (4J 5J 8J). Uma casa abaixo da escala → menor (ou diminuto, se era justo). Uma casa acima → aumentado.</li>
+      <li>Ex.: Dó♯→Mi♯ = 3M (Mi♯ está em Dó♯ maior). Dó♯→Mi = 3m. Dó♯→Fá soa igual a Mi♯, mas Dó-Ré-Mi-Fá são 4 letras: é uma 4ª diminuta. Por isso o nome da nota importa.</li>
+      <li><b>Inversão:</b> virar o intervalo ao contrário. Os números somam 9 (3ª↔6ª, 4ª↔5ª, 2ª↔7ª); maior vira menor e vice-versa; justo continua justo. Dó→Mi = 3M, Mi→Dó = 6m.</li>
+    </ul>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t7-1"><span>Decorar a tabela: dizer as casas de cada intervalo e o intervalo de cada número de casas.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t7-2"><span>Escrever todos os intervalos a partir de Dó, de Sol e de Ré.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t7-3"><span>Treino “Qual intervalo?”: 20 certas seguidas.</span></label><button class="go" data-go="treino" data-m="int">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t7-4"><span>Treino “Nota pelo intervalo”: 20 certas seguidas.</span></label><button class="go" data-go="treino" data-m="nint">Treinar</button></li>
+      <li><label class="ck"><input type="checkbox" id="t7-5"><span>Inverter 10 intervalos no papel (3M→6m, 4J→5J, 2m→7M…).</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c7"><span><b>Para avançar:</b> dar o nome de qualquer intervalo entre duas notas escritas em menos de 5 segundos.</span></label></div>
+    <label class="nt" for="n7">Anotações e dúvidas</label>
+    <textarea id="n7" rows="2"></textarea>
+  </div>
+</details>
+
+<!-- M8 -->
+<details class="mod" id="m8">
+  <summary><span class="num">8</span><span><b>Intervalos no braço e no ouvido</b><small>Semanas 9 e 10</small></span><span class="cnt">0/9</span></summary>
+  <div class="body">
+    <p class="why"><b>Por quê:</b> fechar o ciclo — ver, tocar e ouvir cada intervalo, e reconhecê-los nos acordes e solos que você toca.</p>
+    <h3>Entenda</h3>
+    <ul class="pts">
+      <li>Cordas vizinhas estão a uma <b>4J (5 casas)</b>, menos <b>Sol→Si</b>, que é 3M (4 casas). Por isso as formas de intervalo são fixas, com <b>+1 casa</b> quando atravessam a corda Si.</li>
+      <li>Formas com a tônica nas cordas 6, 5 ou 4 (“corda de cima” = a vizinha mais fina):</li>
+    </ul>
+    <div class="shp">
+      <div><b>Mesma corda</b><span>2m = +1 casa · 2M = +2 casas</span></div>
+      <div><b>1 corda acima</b><span>3m = 2 casas para trás · 3M = 1 para trás · 4J = mesma casa · trítono = 1 à frente · 5J = 2 à frente (é o power chord)</span></div>
+      <div><b>2 cordas acima</b><span>6m = 2 para trás · 6M = 1 para trás · 7m = mesma casa · 7M = 1 à frente · 8J = 2 à frente (forma de oitava)</span></div>
+    </div>
+    <ul class="pts" style="margin-top:10px">
+      <li><b>Tríades são intervalos empilhados:</b> maior = 1 + 3M + 5J · menor = 1 + 3m + 5J · diminuta = 1 + 3m + 5d. Entre maior e menor só muda a 3ª.</li>
+      <li>Ouvido: <b>cante antes de tocar</b>. As músicas de referência estão na aba Ouvido.</li>
+    </ul>
+    <h3>Pratique</h3>
+    <ul class="tasks">
+      <li><label class="ck"><input type="checkbox" id="t8-1"><span>A partir de Lá (corda 6, casa 5): tocar os 12 intervalos falando o nome.</span></label><button class="go" data-go="braco" data-k="3" data-s="crom" data-l="int" data-w="3">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-2"><span>A partir de Ré (corda 5, casa 5): tocar os 12 intervalos falando o nome.</span></label><button class="go" data-go="braco" data-k="2" data-s="crom" data-l="int" data-w="3">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-3"><span>Refazer 3M e 5J atravessando a corda Si e sentir o +1 casa.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="t8-4"><span>Ouvido nível 1 (3M, 4J, 5J, 8J): 10 certas seguidas.</span></label><button class="go" data-go="ouvido" data-el="0">Ouvido</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-5"><span>Ouvido nível 2 (+ 2M, 3m, 6M): 10 certas seguidas.</span></label><button class="go" data-go="ouvido" data-el="1">Ouvido</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-6"><span>Ouvido com os 12 intervalos: 15 certos em 20.</span></label><button class="go" data-go="ouvido" data-el="2">Ouvido</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-7"><span>Achar a 3ª de cada acorde do campo de Dó nas formas CAGED.</span></label><button class="go" data-go="braco" data-k="0" data-s="acorde" data-cd="0" data-l="int" data-w="0">Braço</button></li>
+      <li><label class="ck"><input type="checkbox" id="t8-8"><span>Num solo que está tirando: dar nome a 5 intervalos entre notas seguidas.</span></label></li>
+    </ul>
+    <div class="crit"><label class="ck"><input type="checkbox" id="c8"><span><b>Para fechar o plano:</b> para qualquer acorde do campo harmônico, tocar 1, 3 e 5 em duas regiões do braço, dizendo o intervalo de cada nota até a tônica.</span></label></div>
+    <label class="nt" for="n8">Anotações e dúvidas</label>
+    <textarea id="n8" rows="2"></textarea>
+  </div>
+</details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAÇO ============ -->
+<style>
+.top{padding-top:22px}
+.fbw{background:var(--wood2);margin-top:14px;padding:10px 0}
+#fb{display:block;height:auto}
+#fb .nb{cursor:pointer}
+.fbinfo{min-height:24px;margin:10px 0 0;font-weight:600}
+.ctl .row{margin-top:14px}
+.ctl .lab{font-weight:700;font-size:15px;margin:0 0 8px;color:var(--mut)}
+#keys .chip{min-width:58px}
+.rng{display:flex;gap:12px;align-items:center}
+.rng input{flex:1;accent-color:var(--acc);height:44px}
+.rng span{flex:none;font-weight:700;min-width:104px;text-align:right}
+.sc{display:grid;grid-template-columns:repeat(15,auto);align-items:end;gap:0;min-width:480px;justify-content:start}
+.sc .c{display:grid;gap:2px;text-align:center;min-width:52px}
+.sc .c b{display:grid;place-items:center;height:44px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px;padding:0 4px}
+.sc .c.hi b{background:var(--bone);color:#2a1a12;border-color:var(--bone)}
+.sc .c.r b{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sc .c small{color:var(--mut);font-size:13px;font-weight:600}
+.sc .s{align-self:center;font-size:13px;font-weight:700;color:var(--mut);padding:0 3px 22px}
+#campo .chip small{font-weight:500;opacity:.8;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+</style>
+<section id="braco" class="view">
+  <div class="wrap top">
+    <h2>Braço</h2>
+    <p class="muted small" style="margin:6px 0 0">Toque numa bolinha para ouvir a nota. Arraste o braço para o lado para ver até a casa 15.</p>
+  </div>
+  <div class="fbw scroll" id="fbw"><svg id="fb" aria-label="Braço da guitarra com as notas da escala"></svg></div>
+  <div class="wrap">
+    <p class="fbinfo" id="fbInfo" aria-live="polite"></p>
+    <div class="legend"><span><i style="background:var(--acc)"></i>tônica</span><span><i style="background:var(--blue)"></i>3ª</span><span><i style="background:var(--gold)"></i>5ª</span><span><i style="background:var(--bone);outline:1px solid var(--line)"></i>outras</span></div>
+    <div class="ctl">
+      <div class="row"><p class="lab">Tom</p><div class="chips" id="keys"></div></div>
+      <div class="row"><p class="lab">Mostrar</p><div class="chips" id="shows">
+        <button class="chip" data-v="maior">Escala maior</button>
+        <button class="chip" data-v="penta">Pentatônica maior</button>
+        <button class="chip" data-v="pentam">Pentatônica menor (relativa)</button>
+        <button class="chip" data-v="acorde">Acorde (1-3-5)</button>
+        <button class="chip" data-v="crom">Todos os intervalos</button>
+      </div></div>
+      <div class="row"><p class="lab">Escrito nas bolinhas</p><div class="chips" id="lbls">
+        <button class="chip" data-v="nota">Notas</button>
+        <button class="chip" data-v="grau">Graus</button>
+        <button class="chip" data-v="int">Intervalos</button>
+      </div></div>
+      <div class="row"><p class="lab">Região da mão</p><div class="rng"><input type="range" id="win" min="0" max="12" step="1" value="0" aria-label="Região da mão"><span id="winL">Braço todo</span></div></div>
+      <div class="row"><p class="lab">Nomes das notas</p><div class="chips nmc"><button class="chip" data-v="pt">Dó Ré Mi</button><button class="chip" data-v="cf">C D E</button><button class="chip" data-v="ambos">Os dois</button></div></div>
+      <div class="row"><button class="btn" id="playSc">Ouvir a escala</button></div>
+    </div>
+    <h3 id="scT">Sol maior</h3>
+    <p class="muted" id="scSub" style="margin:0 0 10px"></p>
+    <div class="scroll"><div class="sc" id="scRow"></div></div>
+    <h3>Campo harmônico</h3>
+    <p class="muted small" style="margin:0 0 8px">Toque num acorde para ver as notas dele no braço.</p>
+    <div class="chips" id="campo"></div>
+  </div>
+</section>
+
+<!-- ============ TREINO ============ -->
+<style>
+.qcard{margin-top:16px;padding:18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;gap:14px}
+.q{margin:0;font:700 clamp(26px,6.5vw,34px)/1.12 var(--f1)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ans button{min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:18px;padding:8px}
+.ans button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.ans button.ok{border-color:var(--blue);background:var(--blue);color:#fff}.ans button.ok small{color:#e7eeff}
+.ans button.no{border-color:var(--acc);background:var(--acc);color:#fff}.ans button.no small{color:#ffe3dc}
+.fb{margin:0;min-height:24px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{padding:10px 8px;border-radius:12px;background:var(--card);text-align:center}
+.stats b{display:block;font:700 28px/1 var(--f1)}
+.stats span{font-size:13px;color:var(--mut)}
+#qFig svg{display:block;max-width:100%;height:auto;border-radius:8px}
+#qFig{background:var(--wood2);border-radius:10px;padding:6px 0}
+#qFig:empty{display:none}
+</style>
+<section id="treino" class="view">
+  <div class="wrap top">
+    <h2>Treino</h2>
+    <p class="muted small" style="margin:6px 0 12px">Responda rápido, mas sem chutar. A explicação aparece depois de cada resposta.</p>
+    <div class="chips" id="qModes">
+      <button class="chip" data-v="notas">Notas no braço</button>
+      <button class="chip" data-v="graus">Graus</button>
+      <button class="chip" data-v="int">Qual intervalo?</button>
+      <button class="chip" data-v="nint">Nota pelo intervalo</button>
+      <button class="chip" data-v="campo">Campo harmônico</button>
+    </div>
+    <div id="qOptStr" class="row" style="margin-top:12px"><p class="lab muted small" style="margin:0 0 6px;font-weight:700">Cordas</p><div class="chips" id="qStr"><button class="chip" data-v="65">Só 6 e 5</button><button class="chip" data-v="all">Todas</button></div></div>
+    <div id="qOptDeg" class="row" style="margin-top:12px"><p class="lab muted small" style="margin:0 0 6px;font-weight:700">Graus perguntados</p><div class="chips" id="qDeg"><button class="chip" data-v="2">2ª</button><button class="chip" data-v="3">3ª</button><button class="chip" data-v="4">4ª</button><button class="chip" data-v="5">5ª</button><button class="chip" data-v="6">6ª</button><button class="chip" data-v="7">7ª</button></div></div>
+    <div class="qcard">
+      <p class="q" id="qQ">Qual é a 3ª de Dó♯ maior?</p>
+      <div id="qFig"></div>
+      <div class="ans" id="qA"></div>
+      <p class="fb" id="qFb" aria-live="polite"></p>
+      <div><button class="btn pri" id="qNext">Próxima</button></div>
+    </div>
+    <div class="stats" id="qStats">
+      <div><b id="sSeq">0</b><span>seguidas</span></div>
+      <div><b id="sBest">0</b><span>recorde</span></div>
+      <div><b id="sPct">–</b><span>acertos</span></div>
+      <div><b id="sT">–</b><span>tempo médio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUVIDO ============ -->
+<style>
+.bigplay{min-height:64px;font-size:20px;width:100%}
+#ouvido .row{margin-top:12px}
+.refs td:last-child{width:56px;text-align:right}
+.refs button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.refs button svg{display:block;margin:auto}
+</style>
+<section id="ouvido" class="view">
+  <div class="wrap top">
+    <h2>Ouvido</h2>
+    <p class="muted small" style="margin:6px 0 0">Escute, cante o intervalo baixinho e só depois responda. Com fone de ouvido fica melhor.</p>
+    <div class="row"><p class="lab muted small" style="margin:0 0 6px;font-weight:700">Nível</p><div class="chips" id="eLv"><button class="chip" data-v="0">1 · 3M 4J 5J 8J</button><button class="chip" data-v="1">2 · + 2M 3m 6M</button><button class="chip" data-v="2">3 · todos</button></div></div>
+    <div class="row"><p class="lab muted small" style="margin:0 0 6px;font-weight:700">Como tocar</p><div class="chips" id="eDir"><button class="chip" data-v="up">Subindo</button><button class="chip" data-v="down">Descendo</button><button class="chip" data-v="both">Juntas</button></div></div>
+    <div class="qcard">
+      <button class="btn pri bigplay" id="ePlay">Tocar intervalo</button>
+      <div class="ans" id="eA"></div>
+      <p class="fb" id="eFb" aria-live="polite">Toque em “Tocar intervalo” para começar.</p>
+      <div><button class="btn" id="eNext">Próximo</button></div>
+    </div>
+    <div class="stats">
+      <div><b id="eSeq">0</b><span>seguidas</span></div>
+      <div><b id="eBest">0</b><span>recorde</span></div>
+      <div><b id="eSes">0/0</b><span>nesta sessão</span></div>
+      <div><b id="ePct">–</b><span>acertos</span></div>
+    </div>
+    <h3>Referências para decorar</h3>
+    <p class="muted small" style="margin:0 0 8px">Intervalos subindo, a partir do começo de músicas conhecidas. Toque ▶ para ouvir a partir de Dó e confira cantando.</p>
+    <div class="scroll"><table class="t refs">
+      <thead><tr><th>Intervalo</th><th>Referência</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>2m</b></td><td>Tema do filme “Tubarão”</td><td><button data-i="1" aria-label="Ouvir 2ª menor"></button></td></tr>
+        <tr><td><b>2M</b></td><td>“Parabéns a você” (pa-ra → <b>béns</b>)</td><td><button data-i="2" aria-label="Ouvir 2ª maior"></button></td></tr>
+        <tr><td><b>3m</b></td><td>“Smoke on the Water” (riff, 1ª → 2ª nota)</td><td><button data-i="3" aria-label="Ouvir 3ª menor"></button></td></tr>
+        <tr><td><b>3M</b></td><td>“When the Saints Go Marching In” (1ª → 2ª nota)</td><td><button data-i="4" aria-label="Ouvir 3ª maior"></button></td></tr>
+        <tr><td><b>4J</b></td><td>Marcha nupcial, “lá vem a noiva” (1ª → 2ª nota)</td><td><button data-i="5" aria-label="Ouvir 4ª justa"></button></td></tr>
+        <tr><td><b>Trítono</b></td><td>“Black Sabbath” (riff: 1ª → 3ª nota)</td><td><button data-i="6" aria-label="Ouvir trítono"></button></td></tr>
+        <tr><td><b>5J</b></td><td>Power chord · “Brilha, brilha, estrelinha” (bri-lha → <b>bri</b>-lha)</td><td><button data-i="7" aria-label="Ouvir 5ª justa"></button></td></tr>
+        <tr><td><b>6m</b></td><td>“The Entertainer” (3ª → 4ª nota)</td><td><button data-i="8" aria-label="Ouvir 6ª menor"></button></td></tr>
+        <tr><td><b>6M</b></td><td>“My Bonnie Lies Over the Ocean” (my → <b>bon</b>-nie)</td><td><button data-i="9" aria-label="Ouvir 6ª maior"></button></td></tr>
+        <tr><td><b>7m</b></td><td>Tema de “Star Trek”, série clássica (1ª → 2ª nota)</td><td><button data-i="10" aria-label="Ouvir 7ª menor"></button></td></tr>
+        <tr><td><b>7M</b></td><td>Soa “quase oitava”, tenso — compare com a 8J logo abaixo</td><td><button data-i="11" aria-label="Ouvir 7ª maior"></button></td></tr>
+        <tr><td><b>8J</b></td><td>“Somewhere Over the Rainbow” (some → <b>where</b>) · forma de oitava</td><td><button data-i="12" aria-label="Ouvir oitava"></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ PROGRESSO ============ -->
+<style>
+.pg{display:grid;gap:10px;margin-top:14px}
+.pg .r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.pg .r b{font:700 20px var(--f1)}
+.pg .r .bar{grid-column:2/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.pg .r .bar i{display:block;height:100%;background:var(--acc)}
+.big{font:700 clamp(48px,14vw,72px)/1 var(--f1);margin:8px 0 0}
+.cal{display:grid;grid-template-rows:repeat(7,18px);grid-auto-flow:column;grid-auto-columns:18px;gap:4px;margin-top:8px}
+.cal span{border-radius:4px;background:var(--line)}
+.cal span.on{background:var(--acc)}
+.cal span.today{outline:2px solid var(--ink);outline-offset:1px}
+.cal span.fut{background:none}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{padding:12px;border-radius:12px;background:var(--card)}
+.kv b{display:block;font:700 28px/1 var(--f1)}
+.kv span{font-size:14px;color:var(--mut)}
+.inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px}
+pre.sum{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.5 Barlow,system-ui,sans-serif;margin:8px 0}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.danger{color:var(--acc);border-color:var(--acc);background:none}
+.note{padding:12px 14px;border-radius:12px;background:var(--wood);color:var(--bone);margin-top:12px}
+</style>
+<section id="progresso" class="view">
+  <div class="wrap top">
+    <h2>Progresso</h2>
+    <p class="big" id="gAll">0%</p>
+    <p class="muted" id="gCnt" style="margin:4px 0 0">0 de 0 tarefas</p>
+    <div class="pg" id="gMods"></div>
+
+    <h3>Dias de treino</h3>
+    <div class="bt"><button class="btn pri" id="today">Treinei hoje</button></div>
+    <div class="scroll"><div class="cal" id="cal"></div></div>
+    <div class="kv">
+      <div><b id="dStreak">0</b><span>dias seguidos</span></div>
+      <div><b id="d30">0</b><span>dias nos últimos 30</span></div>
+    </div>
+    <p class="muted small">Marcar uma tarefa ou responder no Treino/Ouvido já conta o dia.</p>
+
+    <h3>Recordes</h3>
+    <div class="kv" id="recs"></div>
+
+    <h3>Nomes das notas</h3>
+    <div class="chips nmc"><button class="chip" data-v="pt">Dó Ré Mi</button><button class="chip" data-v="cf">C D E</button><button class="chip" data-v="ambos">Os dois</button></div>
+
+    <h3>Enviar para o professor</h3>
+    <label class="small muted" for="nome">Seu nome</label>
+    <input class="inp" id="nome" autocomplete="name" placeholder="Seu nome">
+    <pre class="sum" id="sum"></pre>
+    <div class="bt"><button class="btn pri" id="cpSum">Copiar resumo</button></div>
+    <p class="muted small">Copie e cole no WhatsApp. Inclui as anotações e dúvidas do módulo atual.</p>
+
+    <h3>Backup do progresso</h3>
+    <div class="note small">O progresso fica salvo <b>neste celular, neste navegador</b>. Se trocar de celular, de navegador ou limpar os dados do navegador, ele some. De vez em quando, copie o código de backup e guarde (por exemplo, mande para si mesmo no WhatsApp).</div>
+    <div class="bt"><button class="btn" id="cpBk">Copiar código de backup</button></div>
+    <pre class="sum" id="bkCode" hidden style="word-break:break-all;font-size:13px"></pre>
+    <label class="small muted" for="rest" style="display:block;margin-top:12px">Para restaurar, cole o código aqui:</label>
+    <textarea id="rest" rows="3" placeholder="GTR1.…"></textarea>
+    <div class="bt"><button class="btn" id="doRest">Restaurar</button><button class="btn danger" id="reset">Apagar tudo</button></div>
+  </div>
+</section>
+
+<!-- ============ NAV + DIÁLOGO ============ -->
+<style>
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--wood2);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #0003}
+#nav a{display:grid;justify-items:center;gap:2px;min-height:52px;padding:6px 2px;color:#cbb9a2;text-decoration:none;font-size:13px;font-weight:600;border-radius:12px}
+#nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav a[aria-current=page]{color:#fff;background:#ffffff14}
+#nav a[aria-current=page] svg{stroke:var(--acc)}
+.dlg{position:fixed;inset:0;z-index:40;background:#000a;display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .box{background:var(--bg);color:var(--ink);border-radius:16px;padding:18px;max-width:420px;width:100%;display:grid;gap:14px}
+.dlg .box p{margin:0;font-size:17px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<nav id="nav" aria-label="Seções">
+  <a href="#plano" data-v="plano"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Plano</a>
+  <a href="#braco" data-v="braco"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 12h20M2 17h20M7 4v16M13 4v16M19 4v16"/></svg>Braço</a>
+  <a href="#treino" data-v="treino"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Treino</a>
+  <a href="#ouvido" data-v="ouvido"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>Ouvido</a>
+  <a href="#progresso" data-v="progresso"><svg viewBox="0 0 24 24"><path d="M4 20V13M10 20V8M16 20v-5M22 20V4"/></svg>Progresso</a>
+</nav>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><div class="box"><p id="dlgT"></p><div class="bt" style="justify-content:flex-end"><button class="btn" id="dlgNo">Cancelar</button><button class="btn pri" id="dlgYes">Confirmar</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='plano-guitarra-v1';
+
+/* ---------- teoria ---------- */
+const PT=['Dó','Ré','Mi','Fá','Sol','Lá','Si'],CF=['C','D','E','F','G','A','B'],NAT=[0,2,4,5,7,9,11],MAJ=[0,2,4,5,7,9,11];
+const ACC={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
+const md=(a,n)=>((a%n)+n)%n;
+const N=(l,a=0)=>({l:md(l,7),a});
+const pcOf=n=>md(NAT[n.l]+n.a,12);
+const spell=(l,target)=>{l=md(l,7);let a=md(target-NAT[l],12);if(a>6)a-=12;return {l,a}};
+const same=(x,y)=>x.l===y.l&&x.a===y.a;
+const KEYS=[[0,0],[4,0],[1,0],[5,0],[2,0],[6,0],[3,1],[0,1],[3,0],[6,-1],[2,-1],[5,-1],[1,-1],[4,-1]].map(([l,a])=>N(l,a));
+const scale=t=>MAJ.map((s,i)=>spell(t.l+i,pcOf(t)+s));
+const ORD=['','1ª','2ª','3ª','4ª','5ª','6ª','7ª','8ª'];
+const QN={M:'maior',m:'menor',J:'justa',A:'aumentada',d:'diminuta'};
+function interval(a,b){
+  let num=md(b.l-a.l,7)+1;const semis=md(pcOf(b)-pcOf(a),12);
+  if(num===1&&semis===0)return {num:1,q:'J',semis:0};
+  if(num===1)num=8;
+  const ref=num===8?12:MAJ[num-1];let d=semis-ref+(num===8&&semis<6?12:0);
+  if(d>6)d-=12;if(d<-6)d+=12;
+  const perf=[1,4,5,8].includes(num);
+  const q=perf?({0:'J',1:'A','-1':'d'})[d]:({0:'M','-1':'m',1:'A','-2':'d'})[d];
+  return {num,q:q||'?',semis:num===8?12:semis};
+}
+const ivShort=v=>v.num+v.q;
+const ivLong=v=>(v.num===8&&v.q==='J')?'oitava':ORD[v.num]+' '+QN[v.q]+((v.num===4&&v.q==='A')||(v.num===5&&v.q==='d')?' (trítono)':'');
+function above(n,num,q){
+  const perf=[1,4,5,8].includes(num);
+  const base=num===8?12:MAJ[num-1];
+  const dl=perf?({J:0,A:1,d:-1})[q]:({M:0,m:-1,A:1,d:-2})[q];
+  return spell(n.l+num-1,pcOf(n)+base+dl);
+}
+const INTS=[[2,'m'],[2,'M'],[3,'m'],[3,'M'],[4,'J'],[4,'A'],[5,'d'],[5,'J'],[6,'m'],[6,'M'],[7,'m'],[7,'M'],[8,'J']];
+const QI=INTS.slice(0,-1);
+const ROM=['I','ii','iii','IV','V','vi','vii°'];
+function triad(t,d){const s=scale(t);const r=s[d],th=s[(d+2)%7],fi=s[(d+4)%7];const a=interval(r,th),b=interval(r,fi);const suf=a.q==='M'?'':(b.q==='d'?'°':'m');return {r,th,fi,suf,name:cfn(r)+suf}}
+function keySig(t){
+  const s=scale(t);const sh=s.filter(n=>n.a>0),fl=s.filter(n=>n.a<0);
+  const os=[3,0,4,1,5,2,6],of=[6,2,5,1,4,0,3];
+  if(sh.length)return sh.length+(sh.length>1?' sustenidos: ':' sustenido: ')+os.filter(l=>sh.some(n=>n.l===l)).map(l=>nmS(N(l,1))).join(', ');
+  if(fl.length)return fl.length+(fl.length>1?' bemóis: ':' bemol: ')+of.filter(l=>fl.some(n=>n.l===l)).map(l=>nmS(N(l,-1))).join(', ');
+  return 'sem sustenidos nem bemóis';
+}
+
+/* ---------- estado ---------- */
+const fresh=()=>({v:1,done:{},notes:{},days:{},quiz:{},ear:{best:0,ok:0,tot:0},name:'',prefs:{names:'ambos',ki:1,show:'maior',cd:0,lbl:'nota',win:0,qm:'graus',qStr:'65',qDeg:[2,3,4,5,6,7],el:0,ed:'up'}});
+let S=fresh();
+let lsOK=true;
+function load(hot){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){lsOK=false}
+  if(!s&&hot&&hot.v)s=hot;
+  const f=fresh();if(!s||typeof s!=='object')return f;
+  return {...f,...s,prefs:{...f.prefs,...(s.prefs||{})},ear:{...f.ear,...(s.ear||{})},done:s.done||{},notes:s.notes||{},days:s.days||{},quiz:s.quiz||{}};
+}
+let svT=0;
+function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){lsOK=false}},150)}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function practiced(){const k=today();if(!S.days[k]){S.days[k]=1;save();renderProg()}}
+
+const cfn=n=>CF[n.l]+ACC[n.a],ptn=n=>PT[n.l]+ACC[n.a];
+const nm=n=>S.prefs.names==='cf'?cfn(n):S.prefs.names==='pt'?ptn(n):ptn(n)+' ('+cfn(n)+')';
+const nmS=n=>S.prefs.names==='cf'?cfn(n):ptn(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function ask(t){return new Promise(r=>{$('#dlgT').textContent=t;const d=$('#dlg');d.hidden=false;const done=v=>{d.hidden=true;$('#dlgYes').onclick=$('#dlgNo').onclick=null;r(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false);$('#dlgNo').focus()})}
+function setChips(box,val){$$(box+' .chip').forEach(b=>b.setAttribute('aria-pressed',String(Array.isArray(val)?val.includes(+b.dataset.v):b.dataset.v===String(val))))}
+
+/* ---------- som ---------- */
+let AC=null,master=null;const bufs={};
+function ac(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();master=AC.createGain();master.gain.value=.7;master.connect(AC.destination)}catch(e){return null}}
+  if(AC.state==='suspended')AC.resume().catch(()=>{});
+  return AC;
+}
+function ksBuf(m){
+  if(bufs[m])return bufs[m];
+  const sr=AC.sampleRate,f=440*2**((m-69)/12),len=Math.floor(sr*1.8),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),P=Math.max(2,Math.round(sr/f));
+  const ring=new Float32Array(P);let last=0;
+  for(let i=0;i<P;i++){const w=Math.random()*2-1;last=.5*(w+last);ring[i]=last}
+  let k=0;for(let i=0;i<len;i++){const c=ring[k],n=ring[(k+1)%P];ring[k]=.996*.5*(c+n);d[i]=c;k=(k+1)%P}
+  for(let i=0;i<80;i++)d[i]*=i/80;const fo=Math.floor(sr*.2);for(let i=0;i<fo;i++)d[len-1-i]*=i/fo;
+  let mx=0;for(let i=0;i<len;i++)mx=Math.max(mx,Math.abs(d[i]));if(mx>0)for(let i=0;i<len;i++)d[i]/=mx;
+  return bufs[m]=b;
+}
+function pluck(m,t=0){
+  const a=ac();if(!a)return;
+  try{const s=a.createBufferSource();s.buffer=ksBuf(m);const g=a.createGain();g.gain.value=.45;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3500;s.connect(lp);lp.connect(g);g.connect(master);s.start(a.currentTime+.03+t)}catch(e){}
+}
+
+/* ---------- braço (SVG) ---------- */
+const TUNE=[64,59,55,50,45,40];
+const OX=64,FW0=56,SY=26,SS=38;
+const FILL={r:'#e14d2a',3:'#2f6fdc',5:'#e0a21b',o:'#efe4d0',q:'#e14d2a'};
+const TXT={r:'#fff',3:'#fff',5:'#2a1a12',o:'#2a1a12',q:'#fff'};
+function fbSVG(F,item,win,o2){
+  const FW=(o2&&o2.fw)||FW0;
+  const W=OX+F*FW+14,H=SY+5*SS+44,fx=f=>f===0?OX-24:OX+(f-.5)*FW,sy=s=>SY+s*SS;
+  let o=`<rect x="${OX}" y="${SY-18}" width="${F*FW}" height="${5*SS+36}" rx="4" fill="#3b261c"/>`;
+  if(win)o+=`<rect x="${OX+Math.max(0,win-1)*FW}" y="${SY-18}" width="${(Math.min(F,win+4)-Math.max(0,win-1))*FW}" height="${5*SS+36}" fill="#ffffff" opacity=".07"/>`;
+  o+=`<rect x="${OX-6}" y="${SY-18}" width="7" height="${5*SS+36}" fill="#efe4d0"/>`;
+  for(let f=1;f<=F;f++)o+=`<line x1="${OX+f*FW}" y1="${SY-18}" x2="${OX+f*FW}" y2="${SY+5*SS+18}" stroke="#b9bcc2" stroke-width="3"/>`;
+  [3,5,7,9,15].forEach(f=>{if(f<=F)o+=`<circle cx="${fx(f)}" cy="${SY+2.5*SS}" r="6" fill="#efe4d0" opacity=".55"/>`});
+  if(F>=12)o+=`<circle cx="${fx(12)}" cy="${SY+1.5*SS}" r="6" fill="#efe4d0" opacity=".55"/><circle cx="${fx(12)}" cy="${SY+3.5*SS}" r="6" fill="#efe4d0" opacity=".55"/>`;
+  for(let s=0;s<6;s++)o+=`<line x1="${OX-44}" y1="${sy(s)}" x2="${OX+F*FW}" y2="${sy(s)}" stroke="${s<2?'#d4d6da':'#c9a96e'}" stroke-width="${(1+s*.45).toFixed(2)}"/>`;
+  for(let s=0;s<6;s++)o+=`<text x="4" y="${sy(s)+5}" font-size="13" font-weight="700" fill="#cbb9a2">${s+1}</text>`;
+  for(let f=1;f<=F;f++)o+=`<text x="${fx(f)}" y="${SY+5*SS+38}" text-anchor="middle" font-size="13" font-weight="${[3,5,7,9,12,15].includes(f)?700:500}" fill="${[3,5,7,9,12,15].includes(f)?'#efe4d0':'#9c8a78'}">${f}</text>`;
+  for(let s=0;s<6;s++)for(let f=0;f<=F;f++){
+    const it=item(s,f);if(!it)continue;
+    const x=fx(f),y=sy(s),out=win&&(f<win||f>win+4)&&!(win<=1&&f===0);
+    const op=out?.22:1;
+    if(it.role==='g'){o+=`<circle cx="${x}" cy="${y}" r="5" fill="#efe4d0" opacity="${.5*op}"/>`;continue}
+    const lb=String(it.label);const fs=lb.length>4?12:13;
+    o+=`<g class="nb" data-s="${s}" data-f="${f}" opacity="${op}"><rect x="${x-FW/2}" y="${y-SS/2}" width="${FW}" height="${SS}" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="${FILL[it.role]}" stroke="#1a0f0a" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${TXT[it.role]}">${esc(lb)}</text></g>`;
+  }
+  return {svg:o,W,H};
+}
+
+/* ---------- vista Braço ---------- */
+const CROM=[[1,'J','1','1'],[2,'m','♭2','2m'],[2,'M','2','2M'],[3,'m','♭3','3m'],[3,'M','3','3M'],[4,'J','4','4J'],[4,'A','♯4','TT'],[5,'J','5','5J'],[6,'m','♭6','6m'],[6,'M','6','6M'],[7,'m','♭7','7m'],[7,'M','7','7M']];
+function fbMap(){
+  const p=S.prefs,t=KEYS[p.ki],sc=scale(t),M={};
+  const put=(n,g,iv,role)=>{M[pcOf(n)]={n,g,iv,role}};
+  const ivFrom=(r,n)=>same(r,n)?'1':ivShort(interval(r,n));
+  if(p.show==='maior'||p.show==='penta'){
+    sc.forEach((n,i)=>{if(p.show==='penta'&&(i===3||i===6))return;put(n,String(i+1),ivFrom(t,n),i===0?'r':i===2?'3':i===4?'5':'o')});
+  }else if(p.show==='pentam'){
+    const m=sc[5];[[5,'1'],[0,'♭3'],[1,'4'],[2,'5'],[4,'♭7']].forEach(([i,g])=>put(sc[i],g,ivFrom(m,sc[i]),i===5?'r':i===0?'3':i===2?'5':'o'));
+  }else if(p.show==='acorde'){
+    sc.forEach(n=>{M[pcOf(n)]={n,role:'g'}});
+    const tr=triad(t,p.cd);[[tr.r,'1','r'],[tr.th,'3','3'],[tr.fi,'5','5']].forEach(([n,g,r])=>put(n,g,ivFrom(tr.r,n),r));
+  }else{
+    CROM.forEach(([num,q,g,iv])=>{let n=num===1?t:above(t,num,q);if(Math.abs(n.a)>1)n=spell(n.l+(n.a>0?1:-1),pcOf(n));put(n,g,iv,num===1?'r':num===3?'3':(num===5&&q==='J')?'5':'o')});
+  }
+  return M;
+}
+function renderFB(){
+  const p=S.prefs,M=fbMap();
+  const item=(s,f)=>{const e=M[md(TUNE[s]+f,12)];if(!e)return null;if(e.role==='g')return {role:'g'};return {role:e.role,label:p.lbl==='nota'?nmS(e.n):p.lbl==='grau'?e.g:e.iv}};
+  const r=fbSVG(15,item,p.win);
+  const svg=$('#fb');svg.setAttribute('viewBox',`0 0 ${r.W} ${r.H}`);svg.setAttribute('width',r.W);svg.setAttribute('height',r.H);svg.innerHTML=r.svg;
+}
+function scrollFB(){const w=$('#fbw');const p=S.prefs.win;w.scrollTo({left:p?Math.max(0,OX+(p-1.5)*FW0-12):0,behavior:'smooth'})}
+function renderBraco(){
+  const p=S.prefs,t=KEYS[p.ki],sc=scale(t);
+  $('#keys').innerHTML=KEYS.map((k,i)=>`<button class="chip" data-v="${i}">${esc(nmS(k))}</button>`).join('');
+  setChips('#keys',p.ki);setChips('#shows',p.show);setChips('#lbls',p.lbl);setChips('.nmc',p.names);
+  $('#win').value=p.win;$('#winL').textContent=p.win?`Casas ${p.win}–${p.win+4}`:'Braço todo';
+  renderFB();
+  const tr=triad(t,p.cd);
+  const T={maior:`${nm(t)} maior`,penta:`Pentatônica de ${nm(t)} maior`,pentam:`Pentatônica de ${nm(sc[5])} menor`,acorde:`Acorde ${tr.name} — grau ${ROM[p.cd]} de ${nmS(t)} maior`,crom:`Intervalos a partir de ${nm(t)}`};
+  $('#scT').textContent=T[p.show];
+  $('#scSub').textContent=`${nmS(t)} maior: ${keySig(t)} · relativa menor: ${nmS(sc[5])} menor`;
+  const on=p.show==='penta'?[0,1,2,4,5]:p.show==='pentam'?[0,1,2,4,5]:p.show==='acorde'?[p.cd,(p.cd+2)%7,(p.cd+4)%7]:[0,1,2,3,4,5,6];
+  const root=p.show==='pentam'?5:p.show==='acorde'?p.cd:0;
+  const st=['T','T','S','T','T','T','S'];
+  let h='';for(let i=0;i<8;i++){const n=sc[i%7];const cls=(on.includes(i%7)?' hi':'')+((i%7)===root?' r':'');h+=`<div class="c${cls}"><b>${esc(nmS(n))}</b><small>${i===7?'8':i+1} · ${i===0||i===7?(i===7?'8J':'1'):ivShort(interval(t,n))}</small></div>`;if(i<7)h+=`<span class="s">${st[i]}</span>`}
+  $('#scRow').innerHTML=h;
+  $('#campo').innerHTML=ROM.map((r,i)=>`<button class="chip" data-v="${i}">${r}<small>${esc(triad(t,i).name)}</small></button>`).join('');
+  $$('#campo .chip').forEach(b=>b.setAttribute('aria-pressed',String(p.show==='acorde'&&+b.dataset.v===p.cd)));
+  const hint={maior:'Bolinhas = notas da escala. Vermelho = tônica, azul = 3ª, amarelo = 5ª.',penta:'Pentatônica maior = escala maior sem a 4ª e a 7ª.',pentam:'Mesmas notas da pentatônica maior relativa; a tônica agora é o 6º grau.',acorde:'Bolinhas grandes = o acorde; pontinhos = o resto da escala à volta (as formas CAGED).',crom:'Os 12 intervalos a partir da tônica. Use “Intervalos” para ver as formas.'};
+  $('#fbInfo').textContent=hint[p.show];
+}
+
+/* ---------- treino ---------- */
+let Q=null;const sess={};
+function qStat(m){return S.quiz[m]||(S.quiz[m]={best:0,ok:0,tot:0,ms:0})}
+function distractNotes(ans){
+  const c=[spell(ans.l+1,pcOf(ans)),spell(ans.l-1,pcOf(ans)),N(ans.l,ans.a+1),N(ans.l,ans.a-1),N(ans.l+1,ans.a),N(ans.l-1,ans.a)];
+  const out=[];for(const n of c){if(Math.abs(n.a)>1||same(n,ans)||out.some(o=>same(o,n)))continue;out.push(n)}
+  return [out[0],...shuf(out.slice(1))].slice(0,3);
+}
+function pcLabel(p){const i=NAT.indexOf(p);if(i>=0)return {t:nmS(N(i))};const l=NAT.indexOf(md(p-1,12));return {t:nmS(N(l,1)),s:nmS(N(l+1,-1))}}
+function lettersPath(a,b){const n=md(b.l-a.l,7)||7;const L=S.prefs.names==='cf'?CF:PT;let r=[];for(let i=0;i<=n;i++)r.push(L[md(a.l+i,7)]);return r.join('-')}
+const GEN={
+  notas(){
+    const strs=S.prefs.qStr==='65'?[5,4]:[0,1,2,3,4,5];const s=rnd(strs),f=Math.floor(Math.random()*13);const p=md(TUNE[s]+f,12);
+    let pcs=[p];while(pcs.length<4){const x=Math.floor(Math.random()*12);if(!pcs.includes(x))pcs.push(x)}
+    const opts=shuf(pcs).map(x=>({...pcLabel(x),ok:x===p}));const L=pcLabel(p);
+    return {q:`Que nota é esta? Corda ${s+1}, casa ${f}.`,fig:fbSVG(12,(ss,ff)=>ss===s&&ff===f?{role:'q',label:'?'}:null,0,{fw:42}),opts,
+      fb:`Corda ${s+1} solta = ${nmS(spell(NAT.indexOf(md(TUNE[s],12)),TUNE[s]))}; casa ${f} = ${L.t}${L.s?' / '+L.s:''}.`,play:TUNE[s]+f};
+  },
+  graus(){
+    const degs=S.prefs.qDeg.length?S.prefs.qDeg:[3];const d=rnd(degs),t=rnd(KEYS),sc=scale(t),ans=sc[d-1];
+    const opts=shuf([ans,...distractNotes(ans)]).map(n=>({t:nmS(n),ok:same(n,ans)}));
+    return {q:`Qual é a ${ORD[d]} de ${nm(t)} maior?`,opts,
+      fb:`Conte as letras: ${lettersPath(t,ans)}. ${nmS(t)} maior = ${sc.map(nmS).join(' ')} → ${ORD[d]} = ${nmS(ans)}.${d===6?` (${nmS(ans)} menor é a relativa.)`:''}`};
+  },
+  int(){
+    let r,v,n2;do{r=rnd(KEYS);v=rnd(QI);n2=above(r,v[0],v[1])}while(Math.abs(n2.a)>1);
+    const iv=interval(r,n2);const near=x=>x[0]===v[0]||Math.abs(MAJ[x[0]-1]-MAJ[v[0]-1])<=2;const rest=QI.filter(x=>x!==v);const pool=[...shuf(rest.filter(near)),...shuf(rest.filter(x=>!near(x)))];
+    const opts=shuf([v,...pool.slice(0,3)]).map(x=>{const vv={num:x[0],q:x[1]};return {t:ivLong(vv),s:ivShort(vv),ok:x===v}});
+    return {q:`Qual é o intervalo de ${nm(r)} até ${nm(n2)}, subindo?`,opts,
+      fb:`Letras: ${lettersPath(r,n2)} = ${ORD[iv.num]}. Casas: ${iv.semis} → ${ivLong(iv)} (${ivShort(iv)}).`,play2:[48+pcOf(r),48+pcOf(r)+iv.semis]};
+  },
+  nint(){
+    let r,v,n2;do{r=rnd(KEYS);v=rnd(QI);n2=above(r,v[0],v[1])}while(Math.abs(n2.a)>1);
+    const vv={num:v[0],q:v[1]};const opts=shuf([n2,...distractNotes(n2)]).map(n=>({t:nmS(n),ok:same(n,n2)}));
+    const iv=interval(r,n2);
+    return {q:`Que nota está uma ${ivLong(vv)} acima de ${nm(r)}?`,opts,
+      fb:`Letra: ${lettersPath(r,n2)} (${ORD[iv.num]}). ${ivShort(vv)} = ${iv.semis} casas acima de ${nmS(r)} → ${nmS(n2)}.`,play2:[48+pcOf(r),48+pcOf(r)+iv.semis]};
+  },
+  campo(){
+    const t=rnd(KEYS),d=Math.floor(Math.random()*7),tr=triad(t,d);
+    const alt=[tr.suf===''?'m':'',tr.suf==='°'?'m':'°'].map(s=>cfn(tr.r)+s);
+    const other=triad(t,md(d+rnd([1,2,3,4,5,6]),7)).name;
+    const c=[tr.name];[...alt,other].forEach(x=>{if(!c.includes(x))c.push(x)});
+    while(c.length<4){const x=triad(t,Math.floor(Math.random()*7)).name;if(!c.includes(x))c.push(x)}
+    const opts=shuf(c.slice(0,4)).map(x=>({t:x,ok:x===tr.name}));
+    return {q:`Qual é o acorde do grau ${ROM[d]} em ${nm(t)} maior?`,opts,fb:`Campo de ${nmS(t)}: ${ROM.map((r,i)=>r+' '+triad(t,i).name).join(' · ')}.`};
+  }
+};
+function newQ(){
+  const m=S.prefs.qm;Q={...GEN[m](),m,t0:performance.now(),done:false};
+  $('#qQ').textContent=Q.q;
+  const fig=$('#qFig');if(Q.fig){fig.innerHTML=`<svg viewBox="0 0 ${Q.fig.W} ${Q.fig.H}" width="${Q.fig.W}" role="img" aria-label="Braço com a nota marcada">${Q.fig.svg}</svg>`}else fig.innerHTML='';
+  $('#qA').innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('');
+  $('#qFb').textContent='';$('#qNext').style.visibility='hidden';
+  $('#qOptStr').style.display=m==='notas'?'':'none';$('#qOptDeg').style.display=m==='graus'?'':'none';
+  renderQStats();
+}
+function answer(i){
+  if(!Q||Q.done)return;Q.done=true;const ms=performance.now()-Q.t0;const o=Q.opts[i];const st=qStat(Q.m);const ss=sess[Q.m]||(sess[Q.m]={seq:0});
+  $$('#qA button').forEach((b,j)=>{if(Q.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+  st.tot++;st.ms+=Math.min(ms,30000);
+  if(o.ok){st.ok++;ss.seq++;if(ss.seq>st.best)st.best=ss.seq;$('#qFb').textContent='Certo! '+Q.fb;if(ss.seq===20)toast('20 seguidas! Pode marcar a tarefa no plano.')}
+  else{ss.seq=0;$('#qFb').textContent='Não. '+Q.fb}
+  if(Q.play!=null)pluck(Q.play);if(Q.play2){pluck(Q.play2[0]);pluck(Q.play2[1],.45)}
+  $('#qNext').style.visibility='visible';
+  practiced();save();renderQStats();
+  if(o.ok){clearTimeout(Q._t);const q=Q;q._t=setTimeout(()=>{if(Q===q&&location.hash.slice(1)==='treino')newQ()},1600)}
+}
+function renderQStats(){const m=S.prefs.qm,st=qStat(m),ss=sess[m]||{seq:0};$('#sSeq').textContent=ss.seq;$('#sBest').textContent=st.best;$('#sPct').textContent=st.tot?Math.round(100*st.ok/st.tot)+'%':'–';$('#sT').textContent=st.tot?(st.ms/st.tot/1000).toFixed(1)+' s':'–'}
+function renderTreino(){setChips('#qModes',S.prefs.qm);setChips('#qStr',S.prefs.qStr);setChips('#qDeg',S.prefs.qDeg);if(!Q||Q.m!==S.prefs.qm||Q.done)newQ();else renderQStats()}
+
+/* ---------- ouvido ---------- */
+const LV=[[4,5,7,12],[2,3,4,5,7,9,12],[1,2,3,4,5,6,7,8,9,10,11,12]];
+const IVN=['','2ª menor','2ª maior','3ª menor','3ª maior','4ª justa','Trítono','5ª justa','6ª menor','6ª maior','7ª menor','7ª maior','Oitava'];
+const IVS=['','2m','2M','3m','3M','4J','TT','5J','6m','6M','7m','7M','8J'];
+let E=null;const es={seq:0,ok:0,tot:0};
+function playE(e){if(!e)return;const lo=e.root,hi=e.root+e.i;if(e.dir==='both'){pluck(lo);pluck(hi)}else if(e.dir==='down'){pluck(hi);pluck(lo,.7)}else{pluck(lo);pluck(hi,.7)}}
+function newE(){const lv=LV[S.prefs.el];E={i:rnd(lv),root:45+Math.floor(Math.random()*13),dir:S.prefs.ed,done:false};
+  $('#eA').innerHTML=lv.map(i=>`<button data-i="${i}">${IVS[i]}<small>${IVN[i]}</small></button>`).join('');
+  $('#eFb').textContent='Ouça e escolha.';$('#eNext').style.visibility='hidden';playE(E)}
+function answerE(i){if(!E||E.done)return;E.done=true;const ok=i===E.i;
+  $$('#eA button').forEach(b=>{const v=+b.dataset.i;if(v===E.i)b.classList.add('ok');else if(v===i)b.classList.add('no')});
+  es.tot++;S.ear.tot++;if(ok){es.ok++;es.seq++;S.ear.ok++;if(es.seq>S.ear.best)S.ear.best=es.seq;$('#eFb').textContent=`Certo: ${IVN[E.i]}.`}
+  else{es.seq=0;$('#eFb').textContent=`Era ${IVN[E.i]} (${IVS[E.i]}). Ouça de novo com “Tocar intervalo”.`}
+  $('#eNext').style.visibility='visible';practiced();save();renderEStats()}
+function renderEStats(){$('#eSeq').textContent=es.seq;$('#eBest').textContent=S.ear.best;$('#eSes').textContent=es.ok+'/'+es.tot;$('#ePct').textContent=S.ear.tot?Math.round(100*S.ear.ok/S.ear.tot)+'%':'–'}
+function renderOuvido(){setChips('#eLv',S.prefs.el);setChips('#eDir',S.prefs.ed);renderEStats();if(!E){$('#eA').innerHTML=LV[S.prefs.el].map(i=>`<button data-i="${i}" disabled>${IVS[i]}<small>${IVN[i]}</small></button>`).join('');$('#eNext').style.visibility='hidden'}}
+
+/* ---------- plano + progresso ---------- */
+const MODS=$$('.mod');
+function modInfo(){return MODS.map(m=>{const c=[...m.querySelectorAll('input[type=checkbox]')];const d=c.filter(x=>x.checked).length;return {el:m,tot:c.length,done:d,title:m.querySelector('summary b').textContent}})}
+function renderPlano(){
+  const I=modInfo();let tot=0,dn=0;
+  I.forEach((m,i)=>{tot+=m.tot;dn+=m.done;m.el.querySelector('.cnt').textContent=m.done+'/'+m.tot;m.el.classList.toggle('ok',m.done===m.tot)});
+  const cur=Math.max(0,I.findIndex(m=>m.done<m.tot));const allDone=I.every(m=>m.done===m.tot);
+  $$('#neck .fr').forEach((b,i)=>{const m=I[i];b.style.setProperty('--p',Math.round(100*m.done/m.tot));b.classList.toggle('done',m.done===m.tot);b.classList.toggle('cur',!allDone&&i===cur);b.setAttribute('aria-label',`Módulo ${i+1}: ${m.title}, ${m.done} de ${m.tot}`)});
+  const pct=tot?Math.round(100*dn/tot):0;
+  $('#pAll').textContent=pct+'% concluído';
+  $('#pNow').textContent=allDone?'Plano completo!':`Agora: Módulo ${cur+1} — ${I[cur].title}`;
+  const nx=$$('.mod input[type=checkbox]').find(x=>!x.checked);
+  $('#nextT').textContent=nx?`Módulo ${MODS.indexOf(nx.closest('.mod'))+1} · `+nx.nextElementSibling.textContent:'Tudo marcado. Agora é revisar e aplicar nas músicas!';
+  $('#nextGo').style.display=nx?'':'none';
+  renderProg(I,pct,dn,tot);
+}
+function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+function renderProg(I,pct,dn,tot){
+  I=I||modInfo();if(pct==null){tot=I.reduce((a,m)=>a+m.tot,0);dn=I.reduce((a,m)=>a+m.done,0);pct=tot?Math.round(100*dn/tot):0}
+  $('#gAll').textContent=pct+'%';$('#gCnt').textContent=`${dn} de ${tot} tarefas`;
+  $('#gMods').innerHTML=I.map((m,i)=>`<div class="r"><b>${i+1}</b><span>${esc(m.title)}</span><span class="muted small">${m.done}/${m.tot}</span><span class="bar"><i style="width:${Math.round(100*m.done/m.tot)}%"></i></span></div>`).join('');
+  const t=new Date();t.setHours(0,0,0,0);const start=new Date(t);start.setDate(start.getDate()-(7*11+t.getDay()));
+  let h='';for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const fut=d>t;h+=`<span class="${fut?'fut':S.days[k]?'on':''}${k===today()?' today':''}" title="${k}"></span>`}
+  $('#cal').innerHTML=h;
+  let c30=0;for(let i=0;i<30;i++){const d=new Date(t);d.setDate(t.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days[k])c30++}
+  $('#dStreak').textContent=streak();$('#d30').textContent=c30;
+  $('#today').textContent=S.days[today()]?'Treinei hoje ✓':'Treinei hoje';
+  const R=[['Notas no braço','notas'],['Graus','graus'],['Qual intervalo?','int'],['Nota pelo intervalo','nint'],['Campo harmônico','campo']];
+  $('#recs').innerHTML=R.map(([l,k])=>`<div><b>${(S.quiz[k]||{}).best||0}</b><span>${l} (seguidas)</span></div>`).join('')+`<div><b>${S.ear.best}</b><span>Ouvido (seguidas)</span></div>`;
+  setChips('.nmc',S.prefs.names);
+  if(document.activeElement!==$('#nome'))$('#nome').value=S.name||'';
+  $('#sum').textContent=summary(I,pct,dn,tot,c30);
+}
+function summary(I,pct,dn,tot,c30){
+  const cur=Math.max(0,I.findIndex(m=>m.done<m.tot));const q=k=>(S.quiz[k]||{}).best||0;
+  const notes=(S.notes['n'+(cur+1)]||'').trim();
+  return [`Plano de guitarra — progresso${S.name?' de '+S.name:''}`,`Geral: ${pct}% (${dn} de ${tot} tarefas)`,`Módulo atual: ${cur+1} — ${I[cur].title} (${I[cur].done}/${I[cur].tot})`,`Dias de treino nos últimos 30: ${c30} · sequência: ${streak()} ${streak()===1?'dia':'dias'}`,`Recordes (seguidas): notas ${q('notas')} · graus ${q('graus')} · intervalos ${q('int')} · nota pelo intervalo ${q('nint')} · campo ${q('campo')} · ouvido ${S.ear.best}`,notes?`Dúvidas: ${notes}`:'Dúvidas: nenhuma anotada'].join('\n');
+}
+async function copyText(t,el){
+  try{await navigator.clipboard.writeText(t);toast('Copiado!');return}catch(e){}
+  try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto selecionado — toque em Copiar')}catch(e){toast('Selecione o texto e copie')}
+}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+
+/* ---------- navegação ---------- */
+const VIEWS=['plano','braco','treino','ouvido','progresso'];
+function show(v){
+  if(!VIEWS.includes(v))v='plano';
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  $$('#nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='braco'){renderBraco();requestAnimationFrame(scrollFB)}
+  if(v==='treino')renderTreino();
+  if(v==='ouvido')renderOuvido();
+  if(v==='progresso')renderProg();
+  window.scrollTo(0,0);
+}
+function openMod(i,el){const m=MODS[i];if(!m)return;if(location.hash.slice(1)!=='plano'){history.replaceState(null,'','#plano');show('plano')}m.open=true;requestAnimationFrame(()=>{(el||m).scrollIntoView({behavior:'smooth',block:el?'center':'start'});if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}})}
+
+/* ---------- eventos ---------- */
+function bind(){
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  $$('.mod input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{if(c.checked)S.done[c.id]=today();else delete S.done[c.id];practiced();save();renderPlano();if(c.checked&&c.closest('.crit'))toast('Módulo concluído. Bora para o próximo!')}));
+  $$('.mod textarea').forEach(t=>t.addEventListener('input',()=>{S.notes[t.id]=t.value;save()}));
+  $$('#neck .fr').forEach((b,i)=>b.addEventListener('click',()=>openMod(i)));
+  $('#nextGo').addEventListener('click',()=>{const nx=$$('.mod input[type=checkbox]').find(x=>!x.checked);if(!nx)return;openMod(MODS.indexOf(nx.closest('.mod')),nx.closest('li')||nx.closest('.crit'))});
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('.go');if(!g)return;const d=g.dataset,p=S.prefs;
+    if(d.k!=null)p.ki=+d.k;if(d.s)p.show=d.s;if(d.l)p.lbl=d.l;if(d.w!=null)p.win=+d.w;if(d.cd!=null)p.cd=+d.cd;
+    if(d.m){p.qm=d.m;Q=null}if(d.d)p.qDeg=d.d.split(',').map(Number);if(d.str)p.qStr=d.str;if(d.el!=null){p.el=+d.el;E=null}
+    save();if(location.hash.slice(1)===d.go)show(d.go);else location.hash=d.go;
+  });
+  // braço
+  $('#keys').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.ki=+b.dataset.v;save();renderBraco()});
+  $('#shows').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.show=b.dataset.v;save();renderBraco()});
+  $('#lbls').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.lbl=b.dataset.v;save();renderBraco()});
+  $('#campo').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.show='acorde';S.prefs.cd=+b.dataset.v;save();renderBraco()});
+  $('#win').addEventListener('input',e=>{S.prefs.win=+e.target.value;save();$('#winL').textContent=S.prefs.win?`Casas ${S.prefs.win}–${S.prefs.win+4}`:'Braço todo';renderFB();scrollFB()});
+  $('#fb').addEventListener('click',e=>{const g=e.target.closest('.nb');if(!g)return;const s=+g.dataset.s,f=+g.dataset.f,M=fbMap(),en=M[md(TUNE[s]+f,12)];pluck(TUNE[s]+f);
+    if(en&&en.n)$('#fbInfo').textContent=`${nm(en.n)} — corda ${s+1}, casa ${f}${en.g?` · grau ${en.g} · intervalo ${en.iv}`:''}`});
+  $('#playSc').addEventListener('click',()=>{const t=KEYS[S.prefs.ki],b=40+md(pcOf(t)-4,12);[0,2,4,5,7,9,11,12].forEach((s,i)=>pluck(b+s,i*.38))});
+  // treino
+  $('#qModes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.qm=b.dataset.v;save();Q=null;renderTreino()});
+  $('#qStr').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.qStr=b.dataset.v;save();setChips('#qStr',S.prefs.qStr);newQ()});
+  $('#qDeg').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=+b.dataset.v,a=S.prefs.qDeg;const i=a.indexOf(v);if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(v);a.sort();save();setChips('#qDeg',a);newQ()});
+  $('#qA').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)});
+  $('#qNext').addEventListener('click',newQ);
+  // ouvido
+  $('#eLv').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.el=+b.dataset.v;save();E=null;renderOuvido()});
+  $('#eDir').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.ed=b.dataset.v;save();setChips('#eDir',S.prefs.ed);if(E)E.dir=S.prefs.ed});
+  $('#ePlay').addEventListener('click',()=>{if(!E||E.done)newE();else playE(E)});
+  $('#eNext').addEventListener('click',newE);
+  $('#eA').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)answerE(+b.dataset.i)});
+  $$('.refs button').forEach(b=>{b.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';b.addEventListener('click',()=>{const i=+b.dataset.i;pluck(48);pluck(48+i,.7)})});
+  // progresso
+  $('#today').addEventListener('click',()=>{const k=today();if(S.days[k])delete S.days[k];else S.days[k]=1;save();renderProg()});
+  $$('.nmc').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.prefs.names=b.dataset.v;save();setChips('.nmc',S.prefs.names);Q=null;renderProg();if(location.hash.slice(1)==='braco')renderBraco()}));
+  $('#nome').addEventListener('input',e=>{S.name=e.target.value.slice(0,60);save();renderProg()});
+  $('#cpSum').addEventListener('click',()=>copyText($('#sum').textContent,$('#sum')));
+  $('#cpBk').addEventListener('click',()=>{const code='GTR1.'+b64e(JSON.stringify(S));const pre=$('#bkCode');pre.textContent=code;pre.hidden=false;copyText(code,pre)});
+  $('#doRest').addEventListener('click',async()=>{
+    const raw=$('#rest').value.trim();if(!raw){toast('Cole o código primeiro');return}
+    let s;try{s=JSON.parse(b64d(raw.replace(/^GTR1\./,'')));if(!s||s.v!==1)throw 0}catch(e){toast('Código inválido');return}
+    if(!(await ask('Restaurar este backup? O progresso atual neste celular será substituído.')))return;
+    const f=fresh();S={...f,...s,prefs:{...f.prefs,...(s.prefs||{})},ear:{...f.ear,...(s.ear||{})}};save();applyState();$('#rest').value='';toast('Progresso restaurado');
+  });
+  $('#reset').addEventListener('click',async()=>{if(!(await ask('Apagar todo o progresso deste celular? Não dá para desfazer (a não ser que tenha um código de backup).')))return;S=fresh();save();applyState();toast('Progresso apagado')});
+}
+function applyState(){
+  $$('.mod input[type=checkbox]').forEach(c=>c.checked=!!S.done[c.id]);
+  $$('.mod textarea').forEach(t=>t.value=S.notes[t.id]||'');
+  $('#nome').value=S.name||'';
+  renderPlano();
+}
+function start(hot){
+  S=load(hot);
+  window.claude?.hot?.snapshot?.(()=>S);
+  bind();applyState();
+  const I=modInfo();const cur=I.findIndex(m=>m.done<m.tot);if(cur>=0)MODS[cur].open=true;
+  show(location.hash.slice(1)||'plano');
+  if(!lsOK)toast('Este navegador não deixa salvar. Use o código de backup.');
+}
+let started=false;const go=d=>{if(started)return;started=true;start(d||{})};
+const H=window.claude?.hot;
+if(H&&typeof H.ready==='function'){try{H.ready(go)}catch(e){go({})}setTimeout(()=>go(H.data),1200)}else go(H&&H.data);
+}
+</script>
+</body>
+</html>
